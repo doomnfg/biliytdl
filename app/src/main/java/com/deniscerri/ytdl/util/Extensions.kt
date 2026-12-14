@@ -674,7 +674,28 @@ object Extensions {
     private val urlRegex = Regex("(http|ftp|https)://([\\w_-]+(?:\\.[\\w_-]+)+)([\\w.,@?^=%&:/~+#-]*[\\w@?^=%&/~+#-])")
 
     fun String.extractURL() : String {
-        return urlRegex.find(this)?.value ?: this
+        return (urlRegex.find(this)?.value ?: this).normalizeSiteURL()
+    }
+
+    // biliytdl: bilibili web links can contain a language segment (/zh-Hant/video/...) and
+    // tracking parameters that yt-dlp does not recognize
+    private val bilibiliUrlRegex = Regex("""^https?://(?:(?:www|m)\.)?bilibili\.com(/[^?#]*)(?:\?([^#]*))?(?:#.*)?$""", RegexOption.IGNORE_CASE)
+    private val bilibiliLocaleSegment = Regex("""^/[a-z]{2,3}(?:[-_][a-z]{2,4})?(?=/(?:video|bangumi|festival|list|medialist|cheese)/)""", RegexOption.IGNORE_CASE)
+    private val bilibiliKeptParams = setOf("p", "t")
+
+    /**
+     * https://www.bilibili.com/zh-Hant/video/BV1xx/?p=2&spm_id_from=... -> https://www.bilibili.com/video/BV1xx/?p=2
+     * Other URLs are returned unchanged (trimmed).
+     */
+    fun String.normalizeSiteURL() : String {
+        val url = this.trim()
+        val match = bilibiliUrlRegex.matchEntire(url) ?: return url
+        val path = bilibiliLocaleSegment.replace(match.groupValues[1], "")
+        val query = match.groupValues[2]
+            .split("&")
+            .filter { it.substringBefore("=").lowercase() in bilibiliKeptParams }
+            .joinToString("&")
+        return "https://www.bilibili.com$path" + if (query.isNotEmpty()) "?$query" else ""
     }
 
     fun String.isURL(): Boolean {
