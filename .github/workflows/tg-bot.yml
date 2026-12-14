@@ -6,6 +6,7 @@ on:
 
 jobs:
   notify:
+    if: github.repository == 'deniscerri/ytdlnis'
     name: Notify Telegram
     runs-on: ubuntu-latest
     permissions:

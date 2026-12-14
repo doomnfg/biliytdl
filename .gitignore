@@ -11,3 +11,7 @@
 *.png
 app/src/main/jniLibs
 .kotlin
+
+# signing keys (biliytdl)
+*.jks
+*.keystore
