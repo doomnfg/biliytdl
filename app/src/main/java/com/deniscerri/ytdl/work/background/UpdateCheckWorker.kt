@@ -34,13 +34,6 @@ class UpdateCheckWorker(
         if (!sharedPreferences.getBoolean(PREF_ENABLED, true)) return Result.success()
         val types = sharedPreferences.getStringSet(PREF_TYPES, DEFAULT_TYPES)!!
 
-        if (types.contains("app") && BuildConfig.FLAVOR == "github") {
-            val newRelease = updateUtil.tryGetNewVersion()
-            if (newRelease.isSuccess) {
-                notificationUtil.showNewAppUpdate(newRelease.getOrNull()!!.tag_name)
-            }
-        }
-
         if (types.contains("packages")) {
             val skipRemindingPackageUpdate = sharedPreferences.getStringSet("skip_reminding_package_update", setOf())!!.toMutableSet()
             RuntimeManager.packages.forEach { pkg ->
@@ -89,7 +82,7 @@ class UpdateCheckWorker(
         const val WORK_NAME = "ytdlnis_update_check"
         const val PREF_ENABLED = "background_update_check"
         const val PREF_TYPES = "background_update_check_types"
-        val DEFAULT_TYPES = setOf("app", "packages", "ytdlp")
+        val DEFAULT_TYPES = setOf("packages", "ytdlp")
 
         /** Schedules the worker when the user has it enabled, cancels it otherwise. */
         fun sync(context: Context) {

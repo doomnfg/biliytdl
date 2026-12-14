@@ -36,6 +36,8 @@ class UpdateUtil(var context: Context) {
 
     @SuppressLint("UnspecifiedRegisterReceiverFlag")
     fun tryGetNewVersion() : Result<GithubRelease> {
+        // biliytdl: app self-update is removed. yt-dlp and package updates are unaffected.
+        if (APP_SELF_UPDATE_DISABLED) return Result.failure(Error("App self-update is disabled"))
         try {
             val skippedVersions = sharedPreferences.getString("skip_updates", "")?.split(",")?.distinct()?.toMutableList() ?: mutableListOf()
             val res = fetchReleases()
@@ -226,6 +228,7 @@ class UpdateUtil(var context: Context) {
     }
 
     companion object {
+        const val APP_SELF_UPDATE_DISABLED = true
         const val RELEASES_URL = "https://api.github.com/repos/deniscerri/ytdlnis/releases"
         const val APP_LAST_CHECK_KEY = "app_last_update_check"
         const val YTDLP_LAST_CHECK_KEY = "ytdlp_last_update_check"

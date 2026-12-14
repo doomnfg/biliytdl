@@ -108,17 +108,10 @@ class ResultViewModel(private val application: Application) : AndroidViewModel(a
     val availableUpdates: MutableStateFlow<List<AvailableUpdate>> = MutableStateFlow(listOf())
 
     fun checkForUpdates(onAppUpdateFound: suspend () -> Unit = {}) {
-        if (BuildConfig.FLAVOR != "github" || !sharedPreferences.getBoolean("update_app", false)) return
+        if (BuildConfig.FLAVOR != "github") return
 
         viewModelScope.launch(Dispatchers.IO) {
-            val updateUtil = UpdateUtil(application)
-            val res = updateUtil.tryGetNewVersion()
-            if (res.isSuccess) {
-                onAppUpdateFound()
-                availableUpdates.update { list ->
-                    list.filterNot { it is AvailableUpdate.App } + AvailableUpdate.App(res.getOrNull()!!, updateUtil)
-                }
-            }
+            // biliytdl: app self-update removed, only helper packages are checked here
 
             val skipRemindingPackageUpdate = sharedPreferences.getStringSet("skip_reminding_package_update", setOf())!!.toMutableSet()
 

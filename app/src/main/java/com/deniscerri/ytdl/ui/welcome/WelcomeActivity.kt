@@ -108,7 +108,7 @@ class WelcomeActivity : AppCompatActivity() {
         val label = if (builtIn >= 0) channels[builtIn] else viewModel.ytdlpSourceLabel
 
         preferences.edit(commit = true) {
-            putBoolean("update_app", viewModel.updateApp)
+            putBoolean("update_app", false)
             putBoolean("auto_update_ytdlp", viewModel.autoUpdateYtdlp)
             putBoolean(UpdateCheckWorker.PREF_ENABLED, viewModel.backgroundUpdateCheck)
             putStringSet(UpdateCheckWorker.PREF_TYPES, viewModel.backgroundUpdateTypes.toSet())
