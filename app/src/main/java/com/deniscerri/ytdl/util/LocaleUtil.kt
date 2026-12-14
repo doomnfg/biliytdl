@@ -52,7 +52,8 @@ object LocaleUtil {
 
     /** Name of the locale written in its own language. Region is only shown when it tells variants apart */
     fun displayName(locale: Locale, supported: List<Locale>): String {
-        val hasVariants = supported.count { it.language == locale.language } > 1
+        // Always show the region for Chinese so "中文 (台灣)" is shown instead of a bare "中文"
+        val hasVariants = supported.count { it.language == locale.language } > 1 || locale.language == "zh"
         val name = if (hasVariants) locale.getDisplayName(locale) else locale.getDisplayLanguage(locale)
         return name.replaceFirstChar { it.titlecase(locale) }
     }
