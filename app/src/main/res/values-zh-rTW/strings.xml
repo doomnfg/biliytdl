@@ -590,7 +590,7 @@
     <plurals name="every_minutes">
         <item quantity="other">每 %d 分鐘</item>
     </plurals>
-    <string name="bgutils_info">yt-dlp 的來源證明令牌 (PO Token) 提供者。\n啟用此功能後，YTDLnis 將託管產生 POT 的 HTTP 伺服器，並安裝 yt-dlp 所使用的相關外掛程式。</string>
+    <string name="bgutils_info">yt-dlp 的來源證明令牌 (PO Token) 提供者。\n啟用此功能後，biliytdl 將託管產生 POT 的 HTTP 伺服器，並安裝 yt-dlp 所使用的相關外掛程式。</string>
     <string name="webview_pot_provider">NewPipe WebView POT 提供者</string>
     <string name="webview_pot_provider_info">每當 yt-dlp 需要時，自動產生來源證明權杖 (POT)，使用與 NewPipe 相同、以 WebView 為基礎的產生器。</string>
     <string name="bgutils_pot_generation_script">產生指令碼</string>
@@ -606,7 +606,7 @@
     <string name="installer_system_unavailable">此版本不支援。請選擇 Shizuku 或下方的安裝程式</string>
     <string name="installer_shizuku_description">透過 Shizuku 在背景安裝</string>
     <string name="installer_shizuku_not_running">Shizuku 未執行，請先啟動</string>
-    <string name="allow_install_unknown_apps">請允許 YTDLnis 安裝應用程式，然後再試一次</string>
+    <string name="allow_install_unknown_apps">請允許 biliytdl 安裝應用程式，然後再試一次</string>
     <string name="install_cancelled">安裝已取消</string>
     <string name="install_failed_code">安裝失敗（錯誤碼 %1$s）</string>
     <string name="install_failed_incompatible">安裝失敗：已安裝的版本使用不同的金鑰簽署，請先解除安裝</string>
@@ -617,7 +617,7 @@
     <string name="notset">未設定</string>
     <string name="external">外部</string>
     <string name="exit">結束</string>
-    <string name="packages_description">套件是 YTDLnis 執行 yt-dlp 指令時使用的輔助程式。部分套件已內建於 App 中，但你可以直接安裝新發布的版本，不必更新 App。已安裝的 APK 會取代 App 內建的版本。</string>
+    <string name="packages_description">套件是 biliytdl 執行 yt-dlp 指令時使用的輔助程式。部分套件已內建於 App 中，但你可以直接安裝新發布的版本，不必更新 App。已安裝的 APK 會取代 App 內建的版本。</string>
     <string name="bgutils_pot_generation_script_info">要使用 BgUtils POT Provider，App 需要從 GitHub 下載 Brainicism/bgutil-ytdlp-pot-provider 並進行安裝，可能需要一段時間。要繼續嗎？</string>
     <string name="burn_subs">燒錄字幕</string>
     <string name="check_clipboard_home_summary">在主畫面自動偵測剪貼簿中的網址</string>
@@ -680,7 +680,7 @@
     <string name="download_anyway">仍要下載</string>
     <string name="write_ytdlp_terminal">在終端機中自動輸入 yt-dlp</string>
     <string name="clear">清除</string>
-    <string name="welcome_title">歡迎來到 YTDLnis</string>
+    <string name="welcome_title">歡迎來到 biliytdl</string>
     <string name="welcome_subtitle">使用 yt-dlp 下載影片和音訊。先來完成幾項設定吧。</string>
     <string name="welcome_get_started">開始</string>
     <string name="welcome_restore_backup">從備份還原</string>
@@ -690,7 +690,7 @@
     <string name="welcome_guide_summary">指南涵蓋 App 的所有內容，包括下載、指令範本與常見問題排除。你隨時可以從網站開啟。</string>
     <string name="welcome_open_guide">開啟指南</string>
     <string name="welcome_permissions_title">權限</string>
-    <string name="welcome_permissions_summary">授予這些權限後 YTDLnis 運作最順暢，之後也可以在設定中變更。</string>
+    <string name="welcome_permissions_summary">授予這些權限後 biliytdl 運作最順暢，之後也可以在設定中變更。</string>
     <string name="welcome_perm_storage">儲存空間權限</string>
     <string name="welcome_perm_storage_summary">需要此權限才能將下載的檔案儲存到裝置。</string>
     <string name="welcome_perm_notifications">通知</string>
@@ -705,7 +705,7 @@
     <string name="welcome_perm_folders_header">還原的資料夾</string>
     <string name="welcome_perm_folders_summary">你的備份使用了這些資料夾，但 App 已失去存取權。請重新允許每個資料夾，或改選其他資料夾。</string>
     <string name="welcome_updates_title">更新</string>
-    <string name="welcome_updates_summary">選擇 YTDLnis 如何保持最新。</string>
+    <string name="welcome_updates_summary">選擇 biliytdl 如何保持最新。</string>
     <string name="welcome_next">下一步</string>
     <string name="welcome_finish">完成</string>
     <string name="background">背景</string>
